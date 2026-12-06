@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- document-level comment -->
+<?pi-before keep="me"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="app/main.txt" source-language="en" datatype="plaintext">
+    <header><note>file one header</note></header>
+    <body>
+      <trans-unit id="1"><source>Plain unit one</source><note>note one</note></trans-unit>
+      <group id="ga" translate="no">
+        <trans-unit id="2"><source>Inherits no</source></trans-unit>
+        <trans-unit id="3" translate="yes"><source>Unit override yes</source></trans-unit>
+        <group id="gb">
+          <trans-unit id="4"><source>Nested inherits no</source></trans-unit>
+          <group id="gc" translate="yes">
+            <trans-unit id="5"><source>Nearest group yes</source></trans-unit>
+          </group>
+        </group>
+      </group>
+      <!-- body comment -->
+      <trans-unit id="6" translate="no"><source>Do not touch</source></trans-unit>
+    </body>
+  </file>
+  <file original="app/other.txt" source-language="en" datatype="plaintext">
+    <body>
+      <trans-unit id="1" resname="same-id-different-file"><source>Second file, same id</source></trans-unit>
+    </body>
+  </file>
+</xliff>

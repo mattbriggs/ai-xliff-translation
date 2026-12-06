@@ -1,0 +1,19 @@
+{
+  "description": "Pinned OASIS XLIFF 1.2 schema resources. Never fetched at runtime; verified by checksum before use.",
+  "retrieved": "2026-12-06",
+  "files": {
+    "xliff-core-1.2-strict.xsd": {
+      "source": "https://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd",
+      "sha256": "9f37af564ecd27d5f69154d7cfe7ba8deb1f620c81b94cf0eab1f4205c74d5f8"
+    },
+    "xliff-core-1.2-transitional.xsd": {
+      "source": "https://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-transitional.xsd",
+      "sha256": "aae679f3ff5016e72f1231f7e808397e065d0e8f1c8ef01c7c4a75a7a05a9248"
+    },
+    "xml.xsd": {
+      "source": "https://www.w3.org/2001/xml.xsd",
+      "note": "Imported by both XLIFF schemas via http://www.w3.org/2001/xml.xsd; resolved to this local copy.",
+      "sha256": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  }
+}

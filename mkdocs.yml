@@ -1,0 +1,37 @@
+site_name: xliff-ai
+site_url: https://mattbriggs.github.io/ai-xliff-translation/
+docs_dir: site
+site_dir: docs
+hooks:
+  - tools/mkdocs_hooks.py
+theme:
+  name: material
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: sphinx
+            show_docstring_parameters: true
+            show_docstring_returns: true
+            show_docstring_raises: true
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Context: context.md
+  - Design: design.md
+  - Profiles: profiles.md
+  - Validation: validation.md
+  - Operations: operations.md
+  - Decisions and traceability: decisions.md
+  - Pilot (AC-09/10): pilot.md
+  - API reference: api.md

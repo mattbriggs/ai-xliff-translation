@@ -169,8 +169,7 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# MkDocs source (/site) and GitHub Pages output (/docs) are both committed.
 
 # mypy
 .mypy_cache/
@@ -221,3 +220,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local run artifacts
+coverage.json
+out/

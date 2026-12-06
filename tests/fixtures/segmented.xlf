@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="seg.txt" source-language="en" datatype="plaintext">
+    <body>
+      <trans-unit id="1">
+        <source>One. Two.</source>
+        <seg-source><mrk mid="1" mtype="seg">One.</mrk> <mrk mid="2" mtype="seg">Two.</mrk></seg-source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

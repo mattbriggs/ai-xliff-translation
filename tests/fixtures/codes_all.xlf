@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="codes.txt" source-language="en" datatype="plaintext">
+    <body>
+      <trans-unit id="g"><source><g id="1" ctype="bold">Bold <g id="2" ctype="italic">nested</g></g> text</source></trans-unit>
+      <trans-unit id="x"><source>Press <x id="1" ctype="lb"/> now</source></trans-unit>
+      <trans-unit id="ph"><source>Value <ph id="1" ctype="x-var">{count}</ph> items</source></trans-unit>
+      <trans-unit id="bpt"><source><bpt id="1" rid="7" ctype="bold">&lt;b&gt;</bpt>Bold<ept id="2" rid="7">&lt;/b&gt;</ept> and plain</source></trans-unit>
+      <trans-unit id="bx"><source><bx id="1" rid="9"/>Boxed<ex id="2" rid="9"/> end</source></trans-unit>
+    </body>
+  </file>
+</xliff>

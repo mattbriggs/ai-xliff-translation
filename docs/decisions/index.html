@@ -1,0 +1,771 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mattbriggs.github.io/ai-xliff-translation/decisions/">
+      
+      
+        <link rel="prev" href="../operations/">
+      
+      
+        <link rel="next" href="../pilot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Decisions and traceability - xliff-ai</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-0-decisions-and-traceability" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="xliff-ai" class="md-header__button md-logo" aria-label="xliff-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            xliff-ai
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decisions and traceability
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="xliff-ai" class="md-nav__button md-logo" aria-label="xliff-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    xliff-ai
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions and traceability
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirement-to-test-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirement to test map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-requirement-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current requirement gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot (AC-09/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirement-to-test-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirement to test map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-requirement-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current requirement gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-0-decisions-and-traceability">Phase 0 decisions and traceability</h1>
+<p>The SRS leaves nine questions open. This implementation had to proceed, so each was resolved
+by an <strong>explicit assumption</strong>. None is a customer decision; each is revisitable, and the
+affected code is named.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>SRS open question</th>
+<th>Assumption made</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Downstream importer</td>
+<td>None named. No importer adapter built. AC-09 blocked.</td>
+<td><a href="../pilot/">pilot</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Byte vs structural preservation</td>
+<td>Equivalent XML (SRS A-03). Output always UTF-8.</td>
+<td><code>domain/preservation.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Constructs in real files</td>
+<td>Unknown (no real files supplied). Conservative profile; see <a href="../profiles/">profiles</a>.</td>
+<td><code>domain/profile.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Approved provider; may text leave?</td>
+<td>None approved. <code>pseudo</code> stays local; <code>command</code> requires the operator to declare <code>local</code> or <code>hosted</code>, and may send text externally. Production use needs an approved provider and data-handling decision.</td>
+<td><code>adapters/provider_*.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Strict or transitional</td>
+<td><code>transitional</code> default, <code>strict</code> selectable. Extension vocabularies are not validated and are reported as such.</td>
+<td><code>--profile</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Empty or partial targets</td>
+<td>Non-empty target: skipped, never overwritten (<code>INELIGIBLE_EXISTING_TARGET</code>). Empty target: blocked by default (<code>EMPTY_TARGET_UNRESOLVED</code>); <code>--empty-target-policy fill</code> populates it.</td>
+<td><code>domain/eligibility.py</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Terminology, length, meaning limits</td>
+<td>Not enforced. Human review. <code>maxbytes</code> and size attributes are ignored.</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sizes, performance, retention, retry</td>
+<td>Placeholder limits: 10 MiB, 5000 units, 20000 response chars, 3600 s, retry limit 2. No performance target, no retention period.</td>
+<td><code>ProcessingLimits</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Baseline for expansion</td>
+<td>Not set. AC-10 blocked.</td>
+<td><a href="../pilot/">pilot</a></td>
+</tr>
+</tbody>
+</table>
+<p>Further implementation assumptions:</p>
+<ul>
+<li>"Applicable <code>&lt;file&gt;</code>" for <code>target-language</code> means <strong>every</strong> <code>&lt;file&gt;</code> in the document. An
+  existing value is kept when equal ignoring case; any other value, or one equal to the
+  source language, is <code>LOCALE_CONFLICT</code>.</li>
+<li>Pair key for <code>bpt/ept</code> and <code>bx/ex</code> is <code>rid</code>, else <code>id</code>.</li>
+<li>Movement rule: free reordering if <code>&lt;g&gt;</code> nests properly, openers precede closers, and both
+  ends of a pair share one enclosing <code>&lt;g&gt;</code>.</li>
+<li>Source text containing <code>⟦</code> or <code>⟧</code> is blocked, not escaped.</li>
+<li>A unit with only codes or whitespace is skipped (<code>NO_TRANSLATABLE_TEXT</code>), not sent.</li>
+<li>Extensions outside translatable content are preserved (verified by the preservation
+  check) and reported <code>NOT_VALIDATED</code>. <code>--block-unvalidated-extensions</code> makes that an error.</li>
+<li>Targets get no <code>state</code> or <code>xml:lang</code> attribute.</li>
+<li><code>translated</code> in counts means present in <strong>published</strong> output.</li>
+</ul>
+<h2 id="requirement-to-test-map">Requirement to test map</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Named tests (<code>tests/integration/test_acceptance.py</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td><code>test_ac01_multi_file_nested_groups_one_locale_and_report_row_per_unit</code></td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td><code>test_ac02_translate_no_is_not_sent_and_not_changed_and_precedence_holds</code>; precedence in <code>tests/unit/test_eligibility_and_states.py</code></td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td><code>test_ac03_each_supported_inline_form_preserved</code> (g, x, ph, bpt, bx), <code>test_ac03_reordered_group_nesting_still_valid</code></td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td><code>test_ac04_bad_tokens_reject_candidate_with_specific_finding</code> (4 cases), <code>test_ac04_each_attempt_has_unique_id_and_accepted_one_is_recorded</code></td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td><code>test_ac05_unsupported_construct_blocks_with_location_and_no_output</code> (8 cases), <code>..._segmented_fixture_file</code></td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td><code>test_ac06_malformed_xml</code>, <code>_incompatible_locale</code>, <code>_input_schema_failure</code>, <code>_output_schema_failure_blocks_publication</code></td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td><code>test_ac07_success_records_every_check_and_unit_identity_is_retained</code> and failure-injection variants</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td><code>test_ac08_provider_timeout...</code>, <code>_interruption_during_provider_call...</code>, <code>_interruption_during_publish...</code>, <code>_credentials_never_appear...</code></td>
+</tr>
+<tr>
+<td>AC-09, AC-10</td>
+<td>none: see <a href="../pilot/">pilot</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="current-requirement-gaps">Current requirement gaps</h2>
+<ul>
+<li>REQ-025 is partial: output and report are atomic individually, but a report-write failure
+  after output publication leaves changed output without a new report.</li>
+<li>REQ-037 is partial: command stdout is size-checked after capture, and the run deadline
+  cannot preempt an arbitrary provider call. Late responses are rejected and a final deadline
+  check blocks publication.</li>
+<li>Regression tests for the default report-path collision and late deadline checks are in
+  <code>tests/unit/test_infrastructure.py</code> and <code>tests/integration/test_behavior.py</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
