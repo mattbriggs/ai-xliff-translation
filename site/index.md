@@ -6,7 +6,7 @@ proposes strings; parsing, eligibility, token protection, reconstruction, valida
 publication stay local.
 
 **Current status:** ready for a controlled pilot, not a production release. The automated
-suite passes 225 tests. AC-09 and AC-10 need real importer, language-review, and baseline
+suite passes 228 tests. AC-09 and AC-10 need real importer, language-review, and baseline
 evidence; REQ-025 and REQ-037 have remaining failure-handling and resource-limit gaps.
 See [Decisions and traceability](decisions.md#current-requirement-gaps) and [Pilot](pilot.md).
 

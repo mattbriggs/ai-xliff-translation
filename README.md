@@ -103,6 +103,47 @@ command as `XLIFF_AI_CREDENTIAL` and appears in no report, log, or console outpu
 secrets in `provider.json`. The command's stdin/stdout contract is in
 [site/operations.md](site/operations.md).
 
+#### LM Studio
+
+The repository includes [`tools/lm_studio_translator.py`](tools/lm_studio_translator.py), a
+reference command-provider wrapper for LM Studio's OpenAI-compatible local API. Start LM Studio's
+local server (normally `http://localhost:1234`), load an instruction-tuned multilingual model,
+and get its exact model ID:
+
+```bash
+curl http://localhost:1234/v1/models
+```
+
+Configure the wrapper with that ID:
+
+```json
+{
+  "command": [
+    ".venv/bin/python",
+    "tools/lm_studio_translator.py",
+    "--model",
+    "YOUR_MODEL_ID"
+  ],
+  "data_handling": "local",
+  "timeout_seconds": 390,
+  "max_response_bytes": 1048576
+}
+```
+
+Then run from the repository root so the relative command paths resolve:
+
+```bash
+xliff-ai translate in.xlf -o out.es.xlf --target-locale es \
+  --provider command --provider-config lm-studio-provider.json
+```
+
+The wrapper requests deterministic, non-streaming completions. If LM Studio omits, duplicates,
+or invents a protected token, the wrapper gives the model token-specific feedback and makes up
+to two corrective requests (`--token-retry-limit 2`). The core pipeline still independently
+checks the final candidate and blocks publication if any token is unsafe. Budget the command
+provider's `timeout_seconds` for as many as three local requests. LM Studio authentication is
+optional; if enabled, use `--credential-env` as described above.
+
 ### Settings
 
 | Option | Default | Effect |
@@ -143,6 +184,18 @@ Rules that decide what happens to a unit:
 | Existing empty `<target/>` | Blocked, or filled with `--empty-target-policy fill`. |
 | Unsupported construct in an eligible unit | Blocked (`UNSUPPORTED_CONSTRUCT`). |
 | Otherwise | Translated. |
+
+Some exporters create English placeholder `<target>` elements. They are non-empty targets, so
+`xliff-ai` correctly treats them as existing translations and will not overwrite them. If—and
+only if—those targets are disposable placeholders, create a separate source-only copy:
+
+```bash
+python tools/create_source_only_xliff.py input.xlf -o input.source-only.xlf
+```
+
+[`tools/create_source_only_xliff.py`](tools/create_source_only_xliff.py) validates the XLIFF 1.2
+root, refuses to overwrite its input, removes direct `<target>` children of `<trans-unit>`, and
+atomically writes the new file. Never use it on targets that must be retained.
 
 Not accepted: DOCTYPE/DTD declarations, a root that is not XLIFF 1.2, files that fail the
 selected schema. Supported constructs are listed in [site/profiles.md](site/profiles.md) and by
@@ -244,7 +297,7 @@ implementation plan links, architecture, quality results, limitations, and relea
 | `UNSUPPORTED_CONSTRUCT` | `blocker:` lines or `findings[].location` name the construct. | Remove or set `translate="no"` on the unit, or wait for profile support. |
 | `LOCALE_CONFLICT` | `<file target-language>` differs from `--target-locale`, or equals the source language. | Use the matching locale or clear the attribute. |
 | `EMPTY_TARGET_UNRESOLVED` | Empty `<target/>` under the default `block` policy. | `--empty-target-policy fill`. |
-| `TOKEN_MISMATCH` after retries | Provider dropped, duplicated, or altered tokens. Check `units[].attempts[].findings[].check`. | Fix the provider/prompt; raise `--retry-limit`. |
+| `TOKEN_MISMATCH` after retries | Provider dropped, duplicated, or altered tokens. Check `units[].attempts[].findings[].check`. | Fix the provider/prompt or use a model that copies tokens reliably. The LM Studio wrapper performs token-specific corrective retries before the core retry loop. |
 | `PROVIDER_FAILURE` with `AUTHENTICATION` | Credential rejected (not retried). | Check the env var named by `--credential-env`. |
 | Exit `2`, `credential environment variable ... is not set` | Named variable empty. | Export it. |
 | `LIMIT_EXCEEDED` | A configured limit was hit, including a provider response arriving after the deadline. | Check the matching `--max-*` option and provider timeout. |
