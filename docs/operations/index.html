@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://mattbriggs.github.io/ai-xliff-translation/operations/">
       
       
-        <link rel="prev" href="../validation/">
+        <link rel="prev" href="../jobs/">
       
       
         <link rel="next" href="../decisions/">
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
       
       
 
@@ -332,6 +332,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -411,6 +438,28 @@
     <span class="md-ellipsis">
       
         command provider contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preparing-source-only-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing source-only input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lm-studio-reference-wrapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM Studio reference wrapper
       
     </span>
   </a>
@@ -626,6 +675,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#preparing-source-only-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing source-only input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lm-studio-reference-wrapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM Studio reference wrapper
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -754,6 +825,43 @@ configuration before any provider call.</p>
   Timeout maps to <code>TIMEOUT</code>; unparseable or oversize output to <code>INVALID_RESPONSE</code>.</li>
 <li>stdout, stderr, and stdin are never logged.</li>
 </ul>
+<h3 id="preparing-source-only-input">Preparing source-only input</h3>
+<p>An existing non-empty <code>&lt;target&gt;</code> makes a unit ineligible: the translator never overwrites it.
+Some exporters populate targets with untranslated copies of their sources. When those targets
+are known disposable placeholders, make a separate source-only input with the included tool:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/create_source_only_xliff.py<span class="w"> </span>input.xlf<span class="w"> </span>-o<span class="w"> </span>input.source-only.xlf
+</code></pre></div>
+<p>The tool requires an XLIFF 1.2 root, refuses to use the input path as its output, removes only
+direct <code>&lt;target&gt;</code> children of <code>&lt;trans-unit&gt;</code>, and publishes the copy atomically. It does not
+decide whether a target is valuable. Do not run it against translations that must be retained.</p>
+<h3 id="lm-studio-reference-wrapper">LM Studio reference wrapper</h3>
+<p><code>tools/lm_studio_translator.py</code> implements the command-provider contract for LM Studio's
+OpenAI-compatible <code>/v1/chat/completions</code> endpoint. Start the local server, load a multilingual
+instruction-tuned model, and read its model ID from <code>http://localhost:1234/v1/models</code>. A minimal
+provider configuration is:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;.venv/bin/python&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;tools/lm_studio_translator.py&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;--model&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;YOUR_MODEL_ID&quot;</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;data_handling&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;local&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;timeout_seconds&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">390</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;max_response_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Run from the repository root when using those relative command paths. The wrapper defaults to
+<code>http://localhost:1234/v1</code>, a 120-second timeout for each HTTP request, and two corrective token
+retries. Its optional arguments are <code>--base-url</code>, <code>--request-timeout</code>, and
+<code>--token-retry-limit</code>.</p>
+<p>For each response, the wrapper checks that all expected protected tokens occur exactly once and
+that no other bracketed tokens appeared. A missing, duplicate, or unexpected token produces a
+follow-up turn that identifies the problem, repeats the protected source, and requires an exact
+correction. Exhaustion returns the last candidate to the core pipeline; it does not bypass or
+weaken the pipeline's independent token, nesting, and pairing checks. Candidate text and repair
+turns are not logged. If LM Studio API authentication is enabled, pass the token through
+<code>--credential-env</code>; the wrapper reads it only as <code>XLIFF_AI_CREDENTIAL</code>.</p>
 <h2 id="credentials">Credentials</h2>
 <p>Pass the <strong>name</strong> of an environment variable with <code>--credential-env NAME</code>. The value is held
 as a <code>SecretStr</code>, handed to the command only as <code>XLIFF_AI_CREDENTIAL</code>, and has no field in
@@ -770,6 +878,11 @@ does not cap memory used by an unbounded command response. These are outstanding
 <p><code>--retry-limit N</code> allows N retries after the first attempt (default 2). Timeout, rate limit,
 unavailable, invalid response, internal errors, and rejected candidates are retried;
 authentication is not and stops the run.</p>
+<p>The LM Studio wrapper's <code>--token-retry-limit</code> is a separate, inner repair loop. With its default
+of 2, one command-provider invocation may make three HTTP requests. The command provider's
+<code>timeout_seconds</code> must cover that sequence; the example uses 390 seconds for three requests with
+the wrapper's 120-second per-request limit plus overhead. If the wrapper exhausts its repairs,
+the core retry loop may invoke the command again, still subject to the whole-run deadline.</p>
 <h2 id="exit-status">Exit status</h2>
 <p><code>0</code> validated output published and report written; <code>1</code> blocked or failed; <code>2</code> invalid
 invocation or configuration; <code>130</code> interrupted. If output is published but the report cannot
@@ -832,10 +945,10 @@ default report path is checked against both input and output paths before a run 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

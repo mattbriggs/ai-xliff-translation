@@ -104,6 +104,20 @@ def test_profile_command_lists_every_required_construct(capsys):
     assert "| Construct | Support | Note |" in capsys.readouterr().out
 
 
+def test_job_create_command_numbers_and_prints_workspace(tmp_path, capsys):
+    jobs = tmp_path / "job"
+    (jobs / "job1").mkdir(parents=True)
+    (jobs / "job4").mkdir()
+
+    assert main(["job", "create", "--jobs-dir", str(jobs)]) == 0
+
+    output = capsys.readouterr().out
+    created = jobs / "job5"
+    assert str(created) in output
+    assert (created / "in" / "lm-studio-provider.json").read_text() == "{}\n"
+    assert (created / "out").is_dir()
+
+
 def test_console_script_and_module_entry_work(tmp_path):
     a = args(tmp_path)
     done = subprocess.run([sys.executable, "-m", "xliff_ai.cli", *a], capture_output=True, text=True)

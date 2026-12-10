@@ -224,3 +224,5 @@ __marimo__/
 # Local run artifacts
 coverage.json
 out/
+job/
+_notes/
