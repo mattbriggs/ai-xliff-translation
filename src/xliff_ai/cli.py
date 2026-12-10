@@ -16,6 +16,7 @@ from pathlib import Path
 
 from xliff_ai import __version__
 from xliff_ai.api import run_translation
+from xliff_ai.application.job_workspace import create_next_job
 from xliff_ai.config import build_job_config, load_provider_options
 from xliff_ai.contracts.job import EmptyTargetPolicy, ProcessingLimits, SchemaProfile
 from xliff_ai.domain.errors import ConfigError
@@ -58,6 +59,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("profile", help="print the construct support matrix")
     p.add_argument("--format", choices=["text", "markdown"], default="text")
+
+    j = sub.add_parser("job", help="create and manage numbered translation jobs")
+    job_sub = j.add_subparsers(dest="job_command", required=True)
+    create = job_sub.add_parser("create", help="create the next jobN workspace")
+    create.add_argument(
+        "--jobs-dir",
+        type=Path,
+        default=Path("job"),
+        help="directory containing jobN folders (default: job)",
+    )
     return parser
 
 
@@ -70,6 +81,19 @@ def _cmd_profile(fmt: str) -> int:
     else:
         for r in CONSTRUCT_MATRIX:
             print(f"  {r.support.value:<12} {r.construct}")
+    return 0
+
+
+def _cmd_job_create(jobs_dir: Path) -> int:
+    try:
+        workspace = create_next_job(jobs_dir)
+    except OSError as exc:
+        print(f"error: could not create job workspace ({exc.__class__.__name__})", file=sys.stderr)
+        return 1
+    print(f"Created:         {workspace.root.resolve()}")
+    print(f"Input:           {workspace.input_dir.resolve()}")
+    print(f"Output:          {workspace.output_dir.resolve()}")
+    print(f"Provider config: {workspace.provider_config.resolve()}")
     return 0
 
 
@@ -119,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "profile":
         return _cmd_profile(args.format)
+    if args.command == "job":
+        return _cmd_job_create(args.jobs_dir)
     return _cmd_translate(args)
 
 

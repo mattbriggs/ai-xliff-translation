@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://mattbriggs.github.io/ai-xliff-translation/operations/">
       
       
-        <link rel="prev" href="../validation/">
+        <link rel="prev" href="../jobs/">
       
       
         <link rel="next" href="../decisions/">
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
       
       
 
@@ -316,6 +316,33 @@
     
   
     Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation jobs
   
 
     
@@ -813,15 +840,15 @@ OpenAI-compatible <code>/v1/chat/completions</code> endpoint. Start the local se
 instruction-tuned model, and read its model ID from <code>http://localhost:1234/v1/models</code>. A minimal
 provider configuration is:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">".venv/bin/python"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"tools/lm_studio_translator.py"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"--model"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"YOUR_MODEL_ID"</span>
+<span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;.venv/bin/python&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;tools/lm_studio_translator.py&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;--model&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;YOUR_MODEL_ID&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"data_handling"</span><span class="p">:</span><span class="w"> </span><span class="s2">"local"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timeout_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">390</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"max_response_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span>
+<span class="w">  </span><span class="nt">&quot;data_handling&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;local&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;timeout_seconds&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">390</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;max_response_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Run from the repository root when using those relative command paths. The wrapper defaults to
@@ -918,10 +945,10 @@ default report path is checked against both input and output paths before a run 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

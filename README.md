@@ -39,6 +39,28 @@ The `pseudo` provider is a local stand-in that prefixes each string with the loc
 `[fr-FR] Plain unit one`). It exercises the whole pipeline but is not a translator. Expected
 console output ends with `Status: SUCCEEDED`, `Translated: 4`, `Skipped: 3`, `Blocked: 0`.
 
+### Numbered translation jobs
+
+Create the next numbered workspace under `job/`:
+
+```bash
+xliff-ai job create
+```
+
+If `job1` and `job2` exist, this creates:
+
+```text
+job/job3/
+├── in/
+│   └── lm-studio-provider.json
+└── out/
+```
+
+The serial is one greater than the highest existing direct child named `jobN`. The provider file
+starts as the valid empty JSON object `{}` and must be configured before using the `command`
+provider. Use `--jobs-dir PATH` to create the sequence somewhere else. See
+[Translation jobs](site/jobs.md) for setup, local-model selection, running, and evaluation.
+
 ## How it works
 
 A single workflow with a fixed stage chain. A normal success produces a validated output and
@@ -266,6 +288,7 @@ Reason codes are defined in [site/validation.md](site/validation.md).
 
 | Command | Purpose | Writes |
 |---|---|---|
+| `xliff-ai job create [--jobs-dir PATH]` | Create the next numbered `jobN/in` and `jobN/out` workspace. | New job directory and empty provider JSON |
 | `xliff-ai profile [--format markdown]` | Print the construct support matrix. | Nothing |
 | `xliff-ai --version` | Version. | Nothing |
 | `python -m xliff_ai.cli ...` | Same CLI. | Same |
